@@ -22,6 +22,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 
 .sync{font-size:12px;color:var(--muted);margin:-6px 0 14px}.sync.bad{color:#9a4a2c}
 .future-note{font-size:12px;color:var(--muted);margin-top:8px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.cell{aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1px dashed var(--line);color:var(--muted);background:#f6f8f5}
+.cell.masjid{background:#246b52;color:#fff;border:0}.cell.home{background:#c9a45c;color:#fff;border:0}.cell.qaza{background:#89968e;color:#fff;border:0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:12px 0 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sub{font-size:13px;font-weight:650;color:var(--green);margin:20px 0 4px}
 </style>
 </head>
 <body>
@@ -35,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <p class="note" id="modeNote"></p>
 </section>
 <section class="panel" id="dashboard">
-<h2>Dashboard</h2><p class="hint">Combined votes from everyone using this link.</p>
+<h2>Overall Statistics</h2><p class="hint">Combined votes from everyone using this link.</p>
 <div class="sync" id="syncInfo"></div>
 <div class="metrics">
 <div class="metric"><b id="total">0</b><span>Total recorded votes</span></div>
@@ -45,6 +50,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 </div><div id="bars" style="margin-top:18px"></div>
 </section>
 <section class="panel"><h2>Day-wise Statistics</h2><p class="hint">Counts for each date, from all participants.</p><div class="scroll"><table><thead><tr><th>Date</th><th>Masjid</th><th>Home</th><th>Qaza</th><th>Total</th></tr></thead><tbody id="stats"></tbody></table></div></section>
+<section class="panel" id="myStats">
+<h2>My Statistics</h2><p class="hint">Only your own responses, out of 21 days. Saved on this device.</p>
+<div class="metrics">
+<div class="metric"><b id="myM">0 / 21</b><span>Fajr at Masjid</span></div>
+<div class="metric"><b id="myH">0 / 21</b><span>Fajr at Home</span></div>
+<div class="metric"><b id="myQ">0 / 21</b><span>Fajr Qaza</span></div>
+<div class="metric"><b id="myN">21</b><span>Not recorded yet</span></div>
+</div>
+<div id="myBars" style="margin-top:18px"></div>
+<div class="sub">Your 21 days</div>
+<div class="strip" id="myStrip"></div>
+<div class="legend"><span><i style="background:#246b52"></i>Masjid</span><span><i style="background:#c9a45c"></i>Home</span><span><i style="background:#89968e"></i>Qaza</span><span><i style="background:#f6f8f5;border:1px dashed #cfd8d0"></i>Not recorded</span></div>
+</section>
 <footer>May Allah accept our efforts, purify our intentions and grant us istiqamah. Aameen.</footer>
 </main>
 <script>
@@ -141,6 +159,29 @@ function renderCards(){
     btn.disabled=future;
     btn.textContent=v?"Update Vote":"Save Vote";
   });
+  renderMine();
+}
+
+/* ---------- my personal statistics (out of 21 days) ---------- */
+function renderMine(){
+  var c={masjid:0,home:0,qaza:0},N=dates.length;
+  var strip="";
+  dates.forEach(function(d){
+    var v=mine[d]&&mine[d].c;
+    if(v&&c.hasOwnProperty(v))c[v]++;else v="";
+    var name=v==="masjid"?"Masjid":v==="home"?"Home":v==="qaza"?"Qaza":"Not recorded";
+    strip+='<div class="cell '+v+'" title="'+dayNum(d)+' Dec: '+name+'">'+dayNum(d)+'</div>';
+  });
+  var done=c.masjid+c.home+c.qaza;
+  function pc(n){return (100*n/N).toFixed(0)+"%";}
+  document.getElementById("myM").textContent=c.masjid+" / "+N;
+  document.getElementById("myH").textContent=c.home+" / "+N;
+  document.getElementById("myQ").textContent=c.qaza+" / "+N;
+  document.getElementById("myN").textContent=N-done;
+  document.getElementById("myBars").innerHTML=[["Masjid","masjid"],["Home","home"],["Qaza","qaza"]].map(function(item){
+    return '<div class="barrow"><b>'+item[0]+'</b><div class="track"><div class="fill '+item[1]+'" style="width:'+(c[item[1]]/N*100)+'%"></div></div><span>'+c[item[1]]+" · "+pc(c[item[1]])+'</span></div>';
+  }).join("");
+  document.getElementById("myStrip").innerHTML=strip;
 }
 
 /* ---------- dashboard (safe to call on every poll) ---------- */
