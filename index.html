@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>Fajr Salah Tracker | 1–21 December 2026</title>
+<style>
+:root{--green:#123d32;--green2:#246b52;--gold:#c9a45c;--bg:#f4f6f1;--card:#fff;--muted:#69776f;--line:#e3e9e2;--ink:#203029}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(140deg,#10382f,#28674f);color:white;text-align:center;padding:32px 16px 42px}.moon{font-size:29px;color:#e6c77f}h1{font-size:clamp(27px,5vw,38px);margin:8px 0}header p{margin:6px 0;color:#e4eee8}
+main{max-width:900px;margin:-20px auto 40px;padding:0 13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;margin:15px 0;box-shadow:0 5px 20px #193d300c}
+h2{color:var(--green);font-size:20px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted);margin:0 0 16px}
+.daycard{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dayhead strong{color:var(--green);font-size:16px}.saved{font-size:11px;color:var(--green2);background:#edf5ef;border-radius:20px;padding:5px 8px}
+.question{font-weight:650;font-size:14px;margin-bottom:10px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.choice{border:1px solid var(--line);border-radius:11px;padding:11px 8px;text-align:center;font-size:13px;font-weight:650;cursor:pointer;background:#fff;min-height:48px}.choice input{accent-color:var(--green2);margin:0 4px 0 0}.choice:has(input:checked){background:#edf6f0;border:2px solid var(--green2);color:var(--green)}
+.dayactions{display:flex;justify-content:flex-end;margin-top:11px}button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13px}button:disabled{opacity:.4;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#f6f8f5;border:1px solid var(--line);border-radius:13px;padding:13px}.metric b{display:block;font-size:25px;color:var(--green)}.metric span{font-size:12px;color:var(--muted)}
+.barrow{display:grid;grid-template-columns:90px 1fr 55px;align-items:center;gap:8px;margin:13px 0;font-size:13px}.track{height:11px;background:#edf0ec;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.masjid{background:#246b52}.home{background:#c9a45c}.qaza{background:#89968e}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow-x:auto}.note{font-size:12px;color:var(--muted);line-height:1.6}#saveStatus{padding:10px 12px;border-radius:10px;background:#edf5ef;color:#185b3f;margin:0 0 12px;font-size:13px;font-weight:650;min-height:40px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:650px){.metrics{grid-template-columns:repeat(4,1fr)}.daycard{padding:17px}}@media(max-width:420px){.choices{gap:5px}.choice{font-size:11px;padding:10px 4px}.daycard{padding:12px}}
+
+.sync{font-size:12px;color:var(--muted);margin:-6px 0 14px}.sync.bad{color:#9a4a2c}
+.future-note{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="moon">☾</div><h1>Fajr Salah Tracker</h1><p>1–21 December 2026 · 21 Days of Consistency</p><p><i>Small steps, consistent effort. May Allah grant us istiqamah.</i></p></header>
+<main>
+<section class="panel">
+<h2>Daily Fajr Salah Tracker</h2>
+<p class="hint">Select one response for each date and tap Save Vote. Your vote is anonymous and counted in the shared dashboard below.</p>
+<div id="saveStatus" role="status" aria-live="polite">The tracker is ready. Select an option below and tap Save Vote.</div>
+<div id="days"></div>
+<p class="note" id="modeNote"></p>
+</section>
+<section class="panel" id="dashboard">
+<h2>Dashboard</h2><p class="hint">Combined votes from everyone using this link.</p>
+<div class="sync" id="syncInfo"></div>
+<div class="metrics">
+<div class="metric"><b id="total">0</b><span>Total recorded votes</span></div>
+<div class="metric"><b id="mCount">0 · 0%</b><span>Fajr at Masjid</span></div>
+<div class="metric"><b id="hCount">0 · 0%</b><span>Fajr at Home</span></div>
+<div class="metric"><b id="qCount">0 · 0%</b><span>Fajr Qaza</span></div>
+</div><div id="bars" style="margin-top:18px"></div>
+</section>
+<section class="panel"><h2>Day-wise Statistics</h2><p class="hint">Counts for each date, from all participants.</p><div class="scroll"><table><thead><tr><th>Date</th><th>Masjid</th><th>Home</th><th>Qaza</th><th>Total</th></tr></thead><tbody id="stats"></tbody></table></div></section>
+<footer>May Allah accept our efforts, purify our intentions and grant us istiqamah. Aameen.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ====== SETUP: paste your Firebase Realtime Database URL between the quotes ======
+   Example: "https://fajr-tracker-default-rtdb.firebaseio.com"
+   Leave empty to run in local-only mode (votes stay on this device). */
+var DB_URL = "https://fajr-salah-default-rtdb.asia-southeast1.firebasedatabase.app";
+/* ================================================================================ */
+
+var LOCAL_KEY="fajr_salah_tracker_mine_v5";
+var UID_KEY="fajr_salah_tracker_uid_v5";
+var POLL_MS=30000;
+var dates=[];
+for(var i=1;i<=21;i++){dates.push("2026-12-"+String(i).padStart(2,"0"));}
+var DB=(DB_URL||"").replace(/\/+$/,"");
+var online=!!DB;
+var mine={};        // my votes on this device: {date:{c,t,s}}  s=true once synced to server
+var shared={};      // all votes from server: {date:{uid:{c,t}}}
+var lastSync=null, syncFailed=false;
+
+function ord(n){var v=n%100;if(v>=11&&v<=13)return n+"th";switch(n%10){case 1:return n+"st";case 2:return n+"nd";case 3:return n+"rd";default:return n+"th";}}
+function dayNum(d){return Number(d.slice(-2));}
+
+function getUid(){
+  var id=null;
+  try{id=localStorage.getItem(UID_KEY);}catch(e){}
+  if(id&&/^[a-z0-9]{8,40}$/.test(id))return id;
+  var a=new Uint8Array(12),s="";
+  (window.crypto||window.msCrypto).getRandomValues(a);
+  for(var k=0;k<a.length;k++)s+=(a[k]%36).toString(36);
+  id="u"+s;
+  try{localStorage.setItem(UID_KEY,id);}catch(e){}
+  return id;
+}
+var uid=getUid();
+
+function readMine(){
+  try{var s=localStorage.getItem(LOCAL_KEY);if(s){var p=JSON.parse(s);if(p&&typeof p==="object")mine=p;}}catch(e){}
+}
+function saveMine(){
+  try{localStorage.setItem(LOCAL_KEY,JSON.stringify(mine));return true;}catch(e){return false;}
+}
+function indiaToday(){
+  try{
+    var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var p={};parts.forEach(function(x){p[x.type]=x.value;});
+    return p.year+"-"+p.month+"-"+p.day;
+  }catch(e){return "2026-12-01";}
+}
+
+/* ---------- build the day cards once ---------- */
+function buildCards(){
+  var html="";
+  dates.forEach(function(d){
+    var n=dayNum(d);
+    html+='<article class="daycard" id="card-'+d+'" data-date="'+d+'">'+
+    '<div class="dayhead"><strong>'+ord(n)+' December 2026</strong><span class="saved" id="saved-'+d+'" hidden></span></div>'+
+    '<div class="question">Did you offer Fajr Salah today ('+n+' December)?</div>'+
+    '<div class="choices">'+
+    '<label class="choice"><input type="radio" name="day-'+d+'" value="masjid"> Fajr at Masjid</label>'+
+    '<label class="choice"><input type="radio" name="day-'+d+'" value="home"> Fajr at Home</label>'+
+    '<label class="choice"><input type="radio" name="day-'+d+'" value="qaza"> Fajr Qaza</label>'+
+    '</div>'+
+    '<div class="dayactions"><button type="button" data-date="'+d+'">Save Vote</button></div>'+
+    '<div class="future-note" id="future-'+d+'" hidden>Voting opens on this date.</div>'+
+    '</article>';
+  });
+  document.getElementById("days").innerHTML=html;
+  document.getElementById("days").addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("button[data-date]");
+    if(b)saveVote(b.getAttribute("data-date"));
+  });
+  document.getElementById("modeNote").textContent=online
+    ?"Votes are anonymous and shared with everyone who opens this page. You can update your own vote for a date at any time."
+    :"Local-only mode: votes are saved on this device only and are not combined with other participants.";
+}
+
+/* ---------- my own selections (resets radios, so only call on init / after saving) ---------- */
+function renderCards(){
+  var today=indiaToday();
+  dates.forEach(function(d){
+    var v=mine[d]&&mine[d].c;
+    var card=document.getElementById("card-"+d);
+    var future=d>today;
+    card.querySelectorAll('input[type="radio"]').forEach(function(r){r.checked=(r.value===v);r.disabled=future;});
+    var tag=document.getElementById("saved-"+d);
+    tag.hidden=!v;
+    tag.textContent=!v?"":(online?(mine[d].s?"Saved & shared":"Saved on device · will sync"):"Saved on this device");
+    document.getElementById("future-"+d).hidden=!future;
+    var btn=card.querySelector("button");
+    btn.disabled=future;
+    btn.textContent=v?"Update Vote":"Save Vote";
+  });
+}
+
+/* ---------- dashboard (safe to call on every poll) ---------- */
+function renderDash(){
+  var counts={masjid:0,home:0,qaza:0};
+  var tbody=document.getElementById("stats");
+  tbody.innerHTML="";
+  var people={};
+  dates.forEach(function(d,index){
+    var day=Object.assign({},shared[d]||{});
+    if(mine[d]&&(!online||!mine[d].s))day[uid]={c:mine[d].c};   // show my own vote even if not synced yet
+    var c={masjid:0,home:0,qaza:0};
+    Object.keys(day).forEach(function(k){
+      var x=day[k]&&day[k].c;
+      if(c.hasOwnProperty(x)){c[x]++;counts[x]++;people[k]=1;}
+    });
+    var tr=document.createElement("tr");
+    [index+1+" Dec",c.masjid,c.home,c.qaza,c.masjid+c.home+c.qaza].forEach(function(v){
+      var td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  var total=counts.masjid+counts.home+counts.qaza;
+  function pct(n){return total?(100*n/total).toFixed(1)+"%":"0%";}
+  document.getElementById("total").textContent=total;
+  document.getElementById("mCount").textContent=counts.masjid+" · "+pct(counts.masjid);
+  document.getElementById("hCount").textContent=counts.home+" · "+pct(counts.home);
+  document.getElementById("qCount").textContent=counts.qaza+" · "+pct(counts.qaza);
+  document.getElementById("bars").innerHTML=[["Masjid","masjid"],["Home","home"],["Qaza","qaza"]].map(function(item){
+    return '<div class="barrow"><b>'+item[0]+'</b><div class="track"><div class="fill '+item[1]+'" style="width:'+(total?counts[item[1]]/total*100:0)+'%"></div></div><span>'+pct(counts[item[1]])+'</span></div>';
+  }).join("");
+  var info=document.getElementById("syncInfo");
+  var n=Object.keys(people).length;
+  if(!online){info.className="sync";info.textContent="Local-only mode · this device only";}
+  else if(syncFailed){info.className="sync bad";info.textContent="Could not reach the shared server. Showing the last data received"+(lastSync?" at "+lastSync.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"")+".";}
+  else{info.className="sync";info.textContent=n+" participant"+(n===1?"":"s")+(lastSync?" · updated "+lastSync.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):" · loading…");}
+}
+
+/* ---------- server sync (Firebase Realtime Database REST API) ---------- */
+function pushVote(d){
+  return fetch(DB+"/votes/"+d+"/"+uid+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({c:mine[d].c,t:mine[d].t})})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);mine[d].s=true;saveMine();});
+}
+function pushPending(){
+  var jobs=Object.keys(mine).filter(function(d){return mine[d]&&!mine[d].s&&dates.indexOf(d)>-1;}).map(function(d){return pushVote(d).catch(function(){});});
+  return Promise.all(jobs);
+}
+function pull(){
+  if(!online)return Promise.resolve();
+  return pushPending().then(function(){return fetch(DB+"/votes.json",{cache:"no-store"});})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(function(data){shared=(data&&typeof data==="object")?data:{};lastSync=new Date();syncFailed=false;})
+    .catch(function(){syncFailed=true;})
+    .then(function(){renderCards();renderDash();});
+}
+
+/* ---------- save ---------- */
+function saveVote(date){
+  var card=document.getElementById("card-"+date);
+  var sel=card.querySelector('input[type="radio"]:checked');
+  var status=document.getElementById("saveStatus");
+  if(!sel){status.textContent="Please select one option before saving.";return;}
+  mine[date]={c:sel.value,t:Date.now(),s:false};
+  var stored=saveMine();
+  renderCards();renderDash();
+  var label=dayNum(date)+" December";
+  if(!online){
+    status.textContent=stored?"✓ Your response for "+label+" is saved on this device.":"Your vote is counted on this open page, but this browser is blocking storage.";
+    return;
+  }
+  status.textContent="Saving your response for "+label+"…";
+  pushVote(date).then(function(){status.textContent="✓ Your response for "+label+" is saved and added to the shared dashboard.";})
+    .catch(function(){status.textContent="Saved on this device, but the shared server could not be reached. It will sync automatically when you are back online.";})
+    .then(pull);
+}
+
+buildCards();
+readMine();
+renderCards();
+renderDash();
+if(online){
+  pull();
+  setInterval(pull,POLL_MS);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)pull();});
+  window.addEventListener("online",pull);
+}
+})();
+</script>
+</body>
+</html>
