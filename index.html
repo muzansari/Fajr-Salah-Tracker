@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>Fajr Salah Tracker | 1–21 December 2026</title>
+<style>
+:root{--green:#123d32;--green2:#246b52;--gold:#c9a45c;--bg:#f4f6f1;--card:#fff;--muted:#69776f;--line:#e3e9e2;--ink:#203029}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(140deg,#10382f,#28674f);color:white;text-align:center;padding:32px 16px 42px}.moon{font-size:29px;color:#e6c77f}h1{font-size:clamp(27px,5vw,38px);margin:8px 0}header p{margin:6px 0;color:#e4eee8}
+main{max-width:900px;margin:-20px auto 40px;padding:0 13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;margin:15px 0;box-shadow:0 5px 20px #193d300c}
+h2{color:var(--green);font-size:20px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted);margin:0 0 16px}
+.daycard{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dayhead strong{color:var(--green);font-size:16px}.saved{font-size:11px;color:var(--green2);background:#edf5ef;border-radius:20px;padding:5px 8px}
+.question{font-weight:650;font-size:14px;margin-bottom:10px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.choice{border:1px solid var(--line);border-radius:11px;padding:11px 8px;text-align:center;font-size:13px;font-weight:650;cursor:pointer;background:#fff;min-height:48px}.choice input{accent-color:var(--green2);margin:0 4px 0 0}.choice:has(input:checked){background:#edf6f0;border:2px solid var(--green2);color:var(--green)}
+.dayactions{display:flex;justify-content:flex-end;margin-top:11px}button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13px}button:disabled{opacity:.4;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#f6f8f5;border:1px solid var(--line);border-radius:13px;padding:13px}.metric b{display:block;font-size:25px;color:var(--green)}.metric span{font-size:12px;color:var(--muted)}
+.barrow{display:grid;grid-template-columns:90px 1fr 55px;align-items:center;gap:8px;margin:13px 0;font-size:13px}.track{height:11px;background:#edf0ec;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.masjid{background:#246b52}.home{background:#c9a45c}.qaza{background:#89968e}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow-x:auto}.note{font-size:12px;color:var(--muted);line-height:1.6}#saveStatus{padding:10px 12px;border-radius:10px;background:#edf5ef;color:#185b3f;margin:0 0 12px;font-size:13px;font-weight:650;min-height:40px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:650px){.metrics{grid-template-columns:repeat(4,1fr)}.daycard{padding:17px}}@media(max-width:420px){.choices{gap:5px}.choice{font-size:11px;padding:10px 4px}.daycard{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="moon">☾</div><h1>Fajr Salah Tracker</h1><p>1–21 December 2026 · 17 Days of Consistency</p><p><i>Small steps, consistent effort. May Allah grant us istiqamah.</i></p></header>
+<main>
+<section class="panel">
+<h2>Daily Fajr Salah Voting</h2>
+<p class="hint">Select one response for each date and tap Save Vote.</p>
+<div id="saveStatus" role="status" aria-live="polite">The tracker is ready. Select an option below and tap Save Vote.</div>
+<div id="days">
+
+    <article class="daycard" id="card-2026-12-01" data-date="2026-12-01">
+      <div class="dayhead"><strong>1st December 2026</strong><span class="saved" id="saved-2026-12-01" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (1 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-01" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-01" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-01" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-01')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-01" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-02" data-date="2026-12-02">
+      <div class="dayhead"><strong>2nd December 2026</strong><span class="saved" id="saved-2026-12-02" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (2 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-02" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-02" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-02" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-02')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-02" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-03" data-date="2026-12-03">
+      <div class="dayhead"><strong>3rd December 2026</strong><span class="saved" id="saved-2026-12-03" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (3 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-03" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-03" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-03" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-03')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-03" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-04" data-date="2026-12-04">
+      <div class="dayhead"><strong>4th December 2026</strong><span class="saved" id="saved-2026-12-04" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (4 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-04" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-04" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-04" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-04')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-04" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-05" data-date="2026-12-05">
+      <div class="dayhead"><strong>5th December 2026</strong><span class="saved" id="saved-2026-12-05" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (5 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-05" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-05" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-05" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-05')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-05" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-06" data-date="2026-12-06">
+      <div class="dayhead"><strong>6th December 2026</strong><span class="saved" id="saved-2026-12-06" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (6 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-06" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-06" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-06" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-06')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-06" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-07" data-date="2026-12-07">
+      <div class="dayhead"><strong>7th December 2026</strong><span class="saved" id="saved-2026-12-07" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (7 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-07" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-07" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-07" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-07')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-07" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-08" data-date="2026-12-08">
+      <div class="dayhead"><strong>8th December 2026</strong><span class="saved" id="saved-2026-12-08" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (8 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-08" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-08" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-08" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-08')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-08" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-09" data-date="2026-12-09">
+      <div class="dayhead"><strong>9th December 2026</strong><span class="saved" id="saved-2026-12-09" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (9 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-09" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-09" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-09" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-09')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-09" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-10" data-date="2026-12-10">
+      <div class="dayhead"><strong>10th December 2026</strong><span class="saved" id="saved-2026-12-10" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (10 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-10" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-10" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-10" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-10')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-10" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-11" data-date="2026-12-11">
+      <div class="dayhead"><strong>11th December 2026</strong><span class="saved" id="saved-2026-12-11" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (11 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-11" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-11" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-11" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-11')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-11" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-12" data-date="2026-12-12">
+      <div class="dayhead"><strong>12th December 2026</strong><span class="saved" id="saved-2026-12-12" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (12 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-12" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-12" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-12" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-12')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-12" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-13" data-date="2026-12-13">
+      <div class="dayhead"><strong>13th December 2026</strong><span class="saved" id="saved-2026-12-13" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (13 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-13" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-13" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-13" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-13')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-13" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-14" data-date="2026-12-14">
+      <div class="dayhead"><strong>14th December 2026</strong><span class="saved" id="saved-2026-12-14" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (14 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-14" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-14" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-14" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-14')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-14" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-15" data-date="2026-12-15">
+      <div class="dayhead"><strong>15th December 2026</strong><span class="saved" id="saved-2026-12-15" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (15 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-15" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-15" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-15" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-15')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-15" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-16" data-date="2026-12-16">
+      <div class="dayhead"><strong>16th December 2026</strong><span class="saved" id="saved-2026-12-16" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (16 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-16" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-16" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-16" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-16')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-16" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-17" data-date="2026-12-17">
+      <div class="dayhead"><strong>17th December 2026</strong><span class="saved" id="saved-2026-12-17" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (17 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-17" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-17" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-17" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-17')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-17" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-18" data-date="2026-12-18">
+      <div class="dayhead"><strong>18th December 2026</strong><span class="saved" id="saved-2026-12-18" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (18 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-18" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-18" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-18" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-18')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-18" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-19" data-date="2026-12-19">
+      <div class="dayhead"><strong>19th December 2026</strong><span class="saved" id="saved-2026-12-19" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (19 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-19" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-19" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-19" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-19')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-19" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-20" data-date="2026-12-20">
+      <div class="dayhead"><strong>20th December 2026</strong><span class="saved" id="saved-2026-12-20" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (20 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-20" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-20" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-20" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-20')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-20" hidden>Voting opens on this date.</div>
+    </article>
+
+    <article class="daycard" id="card-2026-12-21" data-date="2026-12-21">
+      <div class="dayhead"><strong>21st December 2026</strong><span class="saved" id="saved-2026-12-21" hidden>Saved on this device</span></div>
+      <div class="question">Did you offer Fajr Salah today (21 December)?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="day-2026-12-21" value="masjid"> Fajr at Masjid</label>
+        <label class="choice"><input type="radio" name="day-2026-12-21" value="home"> Fajr at Home</label>
+        <label class="choice"><input type="radio" name="day-2026-12-21" value="qaza"> Fajr Qaza</label>
+      </div>
+      <div class="dayactions"><button type="button" onclick="saveVote('2026-12-21')">Save Vote</button></div>
+      <div class="future-note" id="future-2026-12-21" hidden>Voting opens on this date.</div>
+    </article>
+</div>
+<p class="note">This standalone version saves responses only in this browser on this device. It does not combine votes from other participants.</p>
+</section>
+<section class="panel" id="dashboard">
+<h2>Dashboard</h2><p class="hint">Summary of votes saved in this browser only.</p>
+<div class="metrics">
+<div class="metric"><b id="total">0</b><span>Total recorded votes</span></div>
+<div class="metric"><b id="mCount">0 · 0%</b><span>Fajr at Masjid</span></div>
+<div class="metric"><b id="hCount">0 · 0%</b><span>Fajr at Home</span></div>
+<div class="metric"><b id="qCount">0 · 0%</b><span>Fajr Qaza</span></div>
+</div><div id="bars" style="margin-top:18px"></div>
+</section>
+<section class="panel"><h2>Day-wise Statistics</h2><p class="hint">Counts for each date.</p><div class="scroll"><table><thead><tr><th>Date</th><th>Masjid</th><th>Home</th><th>Qaza</th><th>Total</th></tr></thead><tbody id="stats"></tbody></table></div></section>
+<footer>May Allah accept our efforts, purify our intentions and grant us istiqamah. Aameen.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="fajr_salah_tracker_local_v4";
+var dates=[];
+for(var i=1;i<=21;i++){dates.push("2026-12-"+String(i).padStart(2,"0"));}
+var votes={};
+var storageWorks=true;
+function readVotes(){
+  try {
+    var saved=window.localStorage.getItem(KEY);
+    if(saved){var parsed=JSON.parse(saved);if(parsed && typeof parsed==="object") votes=parsed;}
+  } catch(err){storageWorks=false;}
+}
+function saveStore(){
+  try {window.localStorage.setItem(KEY,JSON.stringify(votes));storageWorks=true;return true;}
+  catch(err){storageWorks=false;return false;}
+}
+function indiaToday(){
+  try {
+    var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var p={};parts.forEach(function(x){p[x.type]=x.value;});
+    return p.year+"-"+p.month+"-"+p.day;
+  } catch(err){return "2026-12-01";}
+}
+function render(){
+  var counts={masjid:0,home:0,qaza:0};
+  var tbody=document.getElementById("stats");
+  tbody.innerHTML="";
+  dates.forEach(function(d,index){
+    var value=votes[d];
+    if(value && Object.prototype.hasOwnProperty.call(counts,value)) counts[value]++;
+    var card=document.getElementById("card-"+d);
+    var future=d>indiaToday();
+    card.querySelectorAll('input[type="radio"]').forEach(function(r){
+      r.checked=(r.value===value);
+      r.disabled=future;
+    });
+    document.getElementById("saved-"+d).hidden=!value;
+    document.getElementById("future-"+d).hidden=!future;
+    card.querySelector("button").disabled=future;
+    card.querySelector("button").textContent=value?"Update Vote":"Save Vote";
+    var tr=document.createElement("tr");
+    var vals=[index+1+" Dec",value==="masjid"?1:0,value==="home"?1:0,value==="qaza"?1:0,value?1:0];
+    vals.forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+    tbody.appendChild(tr);
+  });
+  var total=counts.masjid+counts.home+counts.qaza;
+  function pct(n){return total?(100*n/total).toFixed(1)+"%":"0%";}
+  document.getElementById("total").textContent=total;
+  document.getElementById("mCount").textContent=counts.masjid+" · "+pct(counts.masjid);
+  document.getElementById("hCount").textContent=counts.home+" · "+pct(counts.home);
+  document.getElementById("qCount").textContent=counts.qaza+" · "+pct(counts.qaza);
+  document.getElementById("bars").innerHTML=[
+    ["Masjid","masjid"],["Home","home"],["Qaza","qaza"]
+  ].map(function(item){return '<div class="barrow"><b>'+item[0]+'</b><div class="track"><div class="fill '+item[1]+'" style="width:'+(total?counts[item[1]]/total*100:0)+'%"></div></div><span>'+pct(counts[item[1]])+'</span></div>';}).join("");
+}
+window.saveVote=function(date){
+  var card=document.getElementById("card-"+date);
+  var selected=card.querySelector('input[type="radio"]:checked');
+  var status=document.getElementById("saveStatus");
+  if(!selected){status.textContent="Please select one option before saving.";return;}
+  votes[date]=selected.value;
+  var saved=saveStore();
+  render();
+  if(saved){
+    status.textContent="✓ Your response for "+Number(date.slice(-2))+" December is saved. Dashboard updated on this device.";
+  } else {
+    status.textContent="Your vote is counted in this open page, but this browser is blocking storage. Keep this page open; it may not be saved after closing.";
+  }
+};
+readVotes();
+render();
+})();
+</script>
+</body>
+</html>
